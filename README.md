@@ -157,7 +157,35 @@ Provide your instance details in **two** places:
   (Settings → Secrets and variables → Actions → **Variables**). They're passed to
   the Docker build as build-args in `.github/workflows/deploy.yml` and inlined by Vite.
 
-## Social preview image
+### Custom events
+
+The existing Umami tracker receives the following events automatically after
+deployment. No event registration or extra environment variables are needed.
+Each event includes `page_language` (`en` or `cs`), the language of the current
+CV. See [Umami event tracking](https://docs.umami.is/docs/track-events).
+
+| Event | When it fires |
+| --- | --- |
+| `download-cv-en`, `download-cv-cs` | Click on the English or Czech PDF link |
+| `download-vcard` | Click on the vCard download |
+| `click-email` | Click on the email link |
+| `copy-email` | Successful clipboard write |
+| `click-linkedin`, `click-github` | Click on a profile link in the header or footer |
+| `print-cv` | Browser starts printing or opens print preview, including keyboard shortcuts |
+| `expand-experience` | Job opens outside printing, with the stable job ID in `company` |
+| `switch-language` | Click on the other language, with `target_language` |
+
+Link clicks measure intent. They do not confirm a completed download, sent
+email or finished print. Custom properties contain no email address or
+clipboard contents. The controls work even if Umami is blocked.
+
+## Social previews
+
+The English and Czech pages use profile metadata and localized descriptions.
+For Facebook Insights, optionally set `VITE_FACEBOOK_APP_ID` in GitHub Actions
+repository variables or `.env.local` and rebuild. Use only a public numeric Meta
+app ID. Leave it empty to omit `fb:app_id`. The app secret is private and must
+never be used in a Vite variable.
 
 Run `npm run images` after replacing `src/assets/Me.png` or changing the English
 header. Commit the regenerated WebP portraits and the 1200×630 social preview

@@ -66,9 +66,9 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           # Set these as repository Variables (Settings -> Secrets and variables
-          # -> Actions -> Variables). Empty values simply disable analytics.
-          # --- Currently enabled
+          # -> Actions -> Variables). Leave unused integrations empty.
           build-args: |
+            VITE_FACEBOOK_APP_ID=${{ vars.VITE_FACEBOOK_APP_ID }}
             VITE_UMAMI_SRC=${{ vars.VITE_UMAMI_SRC }}
             VITE_UMAMI_WEBSITE_ID=${{ vars.VITE_UMAMI_WEBSITE_ID }}
 

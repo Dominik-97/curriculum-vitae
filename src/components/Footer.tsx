@@ -23,6 +23,7 @@ const Footer: React.FC = () => {
         <div className="flex gap-4">
           <a
             href="https://github.com/Dominik-97"
+            data-cv-event="click-github"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -34,6 +35,7 @@ const Footer: React.FC = () => {
           </a>
           <a
             href="https://www.linkedin.com/in/dominik-bálint/"
+            data-cv-event="click-linkedin"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"

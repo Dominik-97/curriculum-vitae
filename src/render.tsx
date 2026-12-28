@@ -10,8 +10,11 @@ function renderMetadata(language: Language) {
   const { header, experience, skills, languages } = translations[language]
   const current = experience.items[0]
   const title = `${header.name} | ${header.title} | ${language === 'cs' ? 'Životopis' : 'CV'}`
-  const description = [header.name, current.position, current.company, current.location]
-    .filter(Boolean).join(' · ')
+  const description = language === 'cs'
+    ? `${header.name} pracuje jako ${current.position} ve společnosti ${current.company}. Vyvíjí backendové služby a datové pipeline pro řízení rizik.`
+    : `${header.name} is a ${current.position} at ${current.company}. He builds backend services and data pipelines for risk management.`
+  const [firstName, ...lastName] = header.name.split(' ')
+  const facebookAppId = import.meta.env.VITE_FACEBOOK_APP_ID?.trim()
   const url = language === 'cs' ? `${origin}/cs/` : `${origin}/`
   const image = `${origin}/og-image.png`
   const profile = {
@@ -23,6 +26,7 @@ function renderMetadata(language: Language) {
     url,
     inLanguage: language,
     dateModified: profileUpdated,
+    author: { '@id': `${origin}/#person` },
     mainEntity: {
       '@type': 'Person',
       '@id': `${origin}/#person`,
@@ -44,6 +48,7 @@ function renderMetadata(language: Language) {
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta name="theme-color" content="#0A0A0F" />
       <title>{title}</title>
+      <meta name="author" content={header.name} />
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
       <link rel="alternate" hrefLang="en" href={`${origin}/`} />
@@ -54,6 +59,9 @@ function renderMetadata(language: Language) {
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="profile" />
+      <meta property="profile:first_name" content={firstName} />
+      <meta property="profile:last_name" content={lastName.join(' ')} />
+      {facebookAppId && /^\d+$/.test(facebookAppId) && <meta property="fb:app_id" content={facebookAppId} />}
       <meta property="og:url" content={url} />
       <meta property="og:image" content={image} />
       <meta property="og:image:width" content="1200" />

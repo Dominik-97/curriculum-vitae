@@ -20,11 +20,12 @@ RUN if [ -f package-lock.json ]; then \
 # Copy all source files
 COPY . .
 
-# Optional analytics config, injected at build time (Vite inlines VITE_* vars).
+# Optional public metadata and analytics config, injected at build time (Vite inlines VITE_* vars).
 # Provide via `docker build --build-arg` or the CI build-args (see deploy.yml).
-# --- Currently enabled
+ARG VITE_FACEBOOK_APP_ID=""
 ARG VITE_UMAMI_SRC=""
 ARG VITE_UMAMI_WEBSITE_ID=""
+ENV VITE_FACEBOOK_APP_ID=$VITE_FACEBOOK_APP_ID
 ENV VITE_UMAMI_SRC=$VITE_UMAMI_SRC
 ENV VITE_UMAMI_WEBSITE_ID=$VITE_UMAMI_WEBSITE_ID
 

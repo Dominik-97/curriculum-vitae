@@ -1,3 +1,5 @@
+import { track } from './analytics'
+
 export function setupTheme() {
   const button = document.getElementById('theme-toggle')!
   const root = document.documentElement
@@ -47,6 +49,7 @@ export function setupPrint() {
   const jobs = document.querySelectorAll<HTMLDetailsElement>('details[name="experience"]')
   const closed = new Set<HTMLDetailsElement>()
   window.addEventListener('beforeprint', () => {
+    void track('print-cv')
     for (const job of jobs) {
       job.removeAttribute('name')
       if (!job.open) closed.add(job)
@@ -71,6 +74,7 @@ export function setupClipboard() {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.copyEmail!)
+      void track('copy-email')
       confirmation.hidden = false
       icon.setAttribute('hidden', '')
       window.clearTimeout(timer)

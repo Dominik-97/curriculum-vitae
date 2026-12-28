@@ -22,6 +22,7 @@ const Experience: React.FC = () => {
         {experiences.map((exp, index) => (
           <details
             name="experience"
+            data-company={exp.id}
             key={exp.id}
             className="group bg-white/10 dark:bg-slate-200/50 backdrop-blur-sm rounded-xl border border-white/10 dark:border-slate-200 hover:border-hermes-500/30 dark:hover:border-hermes-400/30 transition-all duration-500 overflow-hidden animate-fade-in-up"
             style={{ animationDelay: `${index * 100}ms` }}

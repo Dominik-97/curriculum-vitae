@@ -32,6 +32,7 @@ const Header: React.FC = () => {
           <div className="contacts flex flex-wrap gap-3 sm:gap-4">
             <a
               href={`mailto:${EMAIL}`}
+              data-cv-event="click-email"
               aria-label={`Email ${EMAIL}`}
               className="px-4 py-2 bg-white/10 dark:bg-slate-200/80 hover:bg-white/20 dark:hover:bg-slate-300 backdrop-blur-sm rounded-lg text-white/90 dark:text-slate-700 hover:text-white dark:hover:text-slate-800 transition-all duration-300 border border-white/20 dark:border-slate-300 text-sm font-medium flex items-center gap-2"
             >
@@ -60,6 +61,7 @@ const Header: React.FC = () => {
             </button>
             <a
               href="https://github.com/Dominik-97"
+              data-cv-event="click-github"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
@@ -75,6 +77,7 @@ const Header: React.FC = () => {
                 key={lang}
                 href={lang === 'cs' ? '/cs/' : '/'}
                 hrefLang={lang}
+                data-cv-event={language === lang ? undefined : 'switch-language'}
                 lang={lang}
                 aria-current={language === lang ? 'page' : undefined}
                 className={`px-4 py-2 rounded-lg text-sm font-medium ${language === lang

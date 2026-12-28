@@ -58,9 +58,9 @@ render-blocking and JavaScript findings were clear on all six local audits.
 - [x] **Follow-up findings.** The back-to-top link waits for scrolling before
   reading the page position. Dates, language proficiency, job details and
   footer text use stronger contrast. Recheck both themes after palette changes.
-- [ ] **Monitor responsiveness.** Blocking time varies across runs. Compare
-  long tasks on the deployed pages with the local reports before making more
-  rendering changes.
+- [x] **Review responsiveness.** Local blocking time varied across runs.
+  The reported live Lighthouse score was 100. Revisit long tasks if repeated
+  live audits show a regression or visitors experience delays.
 
 ## Search and AI discovery
 
@@ -106,15 +106,20 @@ render-blocking and JavaScript findings were clear on all six local audits.
 
 ## Checks after deployment
 
-- [ ] Verify both canonical pages, [robots.txt](https://cv.dominik-97.cloud/robots.txt),
-  [sitemap.xml](https://cv.dominik-97.cloud/sitemap.xml), fonts, portraits and
-  [sharing image](https://cv.dominik-97.cloud/og-image.png) return HTTP 200.
-  Confirm the proxy allows search crawlers. Check a missing URL returns 404.
-- [ ] Repeat mobile Lighthouse on both live URLs with extensions disabled.
-  Compare several runs with analytics enabled and record any recurring long tasks.
-- [ ] Inspect each language in [Google Search Console](https://search.google.com/search-console)
-  and run the [Rich Results Test](https://search.google.com/test/rich-results).
-  Confirm that Google selected the intended canonical for each language.
-- [ ] Submit the sitemap to Google and [Bing Webmaster Tools](https://www.bing.com/webmasters/).
-  Monitor indexing, search impressions, AI citations and referral traffic separately.
-  Lighthouse checks technical signals and cannot measure whether AI answers cite the CV.
+- [x] Both canonical pages, [robots.txt](https://cv.dominik-97.cloud/robots.txt),
+  [sitemap.xml](https://cv.dominik-97.cloud/sitemap.xml) and the
+  [1200×630 sharing image](https://cv.dominik-97.cloud/og-image.png) returned HTTP 200.
+- [x] Live Lighthouse check completed with a reported score of 100.
+- [x] Sitemap submitted to Google and [Bing Webmaster Tools](https://www.bing.com/webmasters/).
+- [ ] After deploying the timestamp fix, repeat the [Rich Results Test](https://search.google.com/test/rich-results)
+  for both pages. The original warning concerned a date without a time or offset.
+- [ ] Indexing is in progress. Inspect `/` and `/cs/` separately in [Google Search Console](https://search.google.com/search-console)
+  and Bing. Confirm both are indexed and that Google selected each page's own URL.
+- [x] Sharing previews verified on Facebook and LinkedIn.
+- [ ] After deployment, check the first [custom events](../README.md#custom-events)
+  in Umami for English and Czech visits.
+- [ ] Confirm fonts and portraits load on the live site and a missing URL returns 404.
+
+Review Google and Bing search visibility monthly alongside Umami referrals.
+AI citations can occur without a visit. Review contact and download clicks
+separately from pageviews.

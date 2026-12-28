@@ -29,6 +29,7 @@ const PDFDownload: React.FC = () => {
       <div className="flex flex-wrap gap-3 sm:gap-4">
         <a
           href="https://github.com/Dominik-97/curriculum-vitae/releases/latest/download/cv_en.pdf"
+          data-cv-event="download-cv-en"
           target="_blank"
           rel="noopener noreferrer"
           className="px-4 py-2 bg-white/10 dark:bg-slate-200/80 hover:bg-white/20 dark:hover:bg-slate-300 backdrop-blur-sm rounded-lg text-white/90 dark:text-slate-700 hover:text-white dark:hover:text-slate-800 transition-all duration-300 border border-white/20 dark:border-slate-300 text-sm font-medium flex items-center gap-2"
@@ -40,6 +41,7 @@ const PDFDownload: React.FC = () => {
         </a>
         <a
           href="https://github.com/Dominik-97/curriculum-vitae/releases/latest/download/cv_cz.pdf"
+          data-cv-event="download-cv-cs"
           target="_blank"
           rel="noopener noreferrer"
           className="px-4 py-2 bg-white/10 dark:bg-slate-200/80 hover:bg-white/20 dark:hover:bg-slate-300 backdrop-blur-sm rounded-lg text-white/90 dark:text-slate-700 hover:text-white dark:hover:text-slate-800 transition-all duration-300 border border-white/20 dark:border-slate-300 text-sm font-medium flex items-center gap-2"
@@ -51,6 +53,7 @@ const PDFDownload: React.FC = () => {
         </a>
         <a
           href="/dominik-balint.vcf"
+          data-cv-event="download-vcard"
           download
           className="px-4 py-2 bg-white/10 dark:bg-slate-200/80 hover:bg-white/20 dark:hover:bg-slate-300 backdrop-blur-sm rounded-lg text-white/90 dark:text-slate-700 hover:text-white dark:hover:text-slate-800 transition-all duration-300 border border-white/20 dark:border-slate-300 text-sm font-medium flex items-center gap-2"
         >
