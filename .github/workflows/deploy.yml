@@ -74,6 +74,9 @@ jobs:
     name: Deploy to Hostinger VPS
     needs: build-and-push
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     
     env:
       HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
@@ -91,17 +94,31 @@ jobs:
           ssh-private-key: ${{ secrets.HOSTINGER_SSH_KEY }}
       
       - name: Deploy via SSH
+        shell: bash
+        env:
+          HOSTINGER_SSH_HOST_KEY: ${{ vars.HOSTINGER_SSH_HOST_KEY }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -eu
+          # Verify the VPS before sending the deploy job's read-only token.
+          : "${HOSTINGER_SSH_HOST_KEY:?Set HOSTINGER_SSH_HOST_KEY to the VPS public host key (see README)}"
           mkdir -p ~/.ssh
-          ssh-keyscan -p "$HOSTINGER_SSH_PORT" "$HOSTINGER_HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          
-          scp -P "$HOSTINGER_SSH_PORT" -o StrictHostKeyChecking=no \
-            docker-compose.hostinger.yml \
-            "$HOSTINGER_USER@$HOSTINGER_HOST:$HOSTINGER_DEPLOY_PATH/"
-          
-          ssh -p "$HOSTINGER_SSH_PORT" -o StrictHostKeyChecking=no \
-            "$HOSTINGER_USER@$HOSTINGER_HOST" \
-            "cd $HOSTINGER_DEPLOY_PATH && \
-            docker compose -f docker-compose.hostinger.yml pull && \
-            docker compose -f docker-compose.hostinger.yml up -d && \
-            docker image prune -f"
+          printf 'hostinger %s\n' "$HOSTINGER_SSH_HOST_KEY" > ~/.ssh/known_hosts
+          options=(-o HostKeyAlias=hostinger -o StrictHostKeyChecking=yes -o BatchMode=yes)
+          target="$HOSTINGER_USER@$HOSTINGER_HOST"
+
+          scp -P "$HOSTINGER_SSH_PORT" "${options[@]}" docker-compose.hostinger.yml \
+            "$target:$HOSTINGER_DEPLOY_PATH/"
+
+          # Isolate this login from the VPS user's saved Docker credentials.
+          printf '%s\n' "$GHCR_TOKEN" | ssh -p "$HOSTINGER_SSH_PORT" "${options[@]}" "$target" "
+            set -eu
+            cd '$HOSTINGER_DEPLOY_PATH'
+            DOCKER_CONFIG=\$(mktemp -d)
+            export DOCKER_CONFIG
+            trap 'rm -rf -- \"\$DOCKER_CONFIG\"' EXIT
+            docker login '$DOCKER_REGISTRY' --username '$GITHUB_ACTOR' --password-stdin
+            docker compose -f docker-compose.hostinger.yml pull
+            docker compose -f docker-compose.hostinger.yml up -d --pull never
+            docker image prune -f
+          "

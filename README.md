@@ -120,7 +120,26 @@ The site is automatically built and deployed on push to the `main` branch via Gi
 2. Image is pulled and deployed to Hostinger VPS
 3. Traefik handles HTTPS with Let's Encrypt certificates
 
-The live site is available at the domain configured in the deployment workflow.
+The build job publishes with `packages: write`. The deploy job sends its own
+short-lived `GITHUB_TOKEN` over SSH to pull the image with `packages: read`.
+It removes the temporary Docker configuration on exit. Neither job needs a
+personal access token or a saved Docker login on the VPS.
+
+For the initial setup, grant this repository **Write** under the GHCR package's
+**Package settings → Manage Actions access**. Configure the repository's Actions
+secrets `HOSTINGER_HOST`, `HOSTINGER_USER` and `HOSTINGER_SSH_KEY`.
+
+To verify the server before sending the token, run this in the trusted Hostinger
+VPS console and copy the output into the Actions repository variable
+`HOSTINGER_SSH_HOST_KEY` under **Settings → Secrets and variables → Actions →
+Variables**. Use only the public key from the `.pub` file.
+
+```sh
+cut -d ' ' -f 1,2 /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+If the VPS is rebuilt and its SSH host key changes, verify the new key in the
+console and update the variable.
 
 ## Analytics (optional)
 
