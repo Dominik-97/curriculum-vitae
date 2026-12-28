@@ -1,8 +1,5 @@
 /// <reference types="vite/client" />
 
-// Injected at build time by Vite (see vite.config.ts `define`).
-declare const __BUILD_DATE__: string
-
 interface ImportMetaEnv {
   /** Full URL to the Umami tracker script, e.g. https://umami.example.com/script.js */
   readonly VITE_UMAMI_SRC?: string

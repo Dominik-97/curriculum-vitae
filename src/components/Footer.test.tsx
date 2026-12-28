@@ -3,18 +3,17 @@ import { screen } from '@testing-library/react'
 import { renderWithLanguage } from '../test/utils'
 import en from '../i18n/locales/en.json'
 import Footer from './Footer'
+import { profileUpdated } from '../profile'
 
 describe('<Footer />', () => {
-  it('renders the "last updated" label followed by the build date', () => {
+  it('renders the "last updated" label followed by the CV revision date', () => {
     renderWithLanguage(<Footer />)
-    // The label is followed by the injected build date, so match the <p> that
-    // starts with the label and has extra text after it.
     const updated = screen.getByText((_, el) => {
       if (el?.tagName !== 'P') return false
       const text = el.textContent ?? ''
       return text.startsWith(en.footer.lastUpdated) && text.length > en.footer.lastUpdated.length
     })
-    expect(updated).toBeTruthy()
+    expect(updated.querySelector('time')?.dateTime).toBe(profileUpdated)
     expect(screen.getByText(en.footer.builtWith)).toBeTruthy()
   })
 

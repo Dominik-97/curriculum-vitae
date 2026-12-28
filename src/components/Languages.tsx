@@ -30,7 +30,7 @@ const Languages: React.FC = () => {
                 <span className="no-print text-2xl">{lang.id === 'cz' ? '🇨🇿' : lang.id === 'en' ? '🇬🇧' : '🇮🇹'}</span>
                 <div>
                   <h3 className="text-lg font-semibold text-white dark:text-slate-800">{t(`languages.names.${lang.nameKey}`)}</h3>
-                  <p className="text-white/50 dark:text-slate-500 text-sm">{t(`languages.proficiencies.${lang.proficiencyKey}`)}</p>
+                  <p className="text-white/70 dark:text-slate-600 text-sm">{t(`languages.proficiencies.${lang.proficiencyKey}`)}</p>
                 </div>
               </div>
               

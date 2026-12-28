@@ -2,26 +2,40 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import App from './App'
 import Analytics from './components/Analytics'
 import { translations, type Language } from './i18n'
-
-const origin = 'https://cv.dominik-97.cloud'
+import { origin, profileUpdated } from './profile'
+import latin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import latinExt from '@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url'
 
 function renderMetadata(language: Language) {
-  const { header, about } = translations[language]
-  const title = `${header.name} | ${language === 'cs' ? 'Životopis' : 'Curriculum Vitae'}`
-  const description = about.description[0]
+  const { header, experience, skills, languages } = translations[language]
+  const current = experience.items[0]
+  const title = `${header.name} | ${header.title} | ${language === 'cs' ? 'Životopis' : 'CV'}`
+  const description = [header.name, current.position, current.company, current.location]
+    .filter(Boolean).join(' · ')
   const url = language === 'cs' ? `${origin}/cs/` : `${origin}/`
   const image = `${origin}/og-image.png`
   const profile = {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: header.name,
-    jobTitle: header.title,
+    '@type': 'ProfilePage',
+    '@id': `${url}#profile`,
+    name: title,
+    description,
     url,
-    image,
-    email: 'mailto:dominikbalint@email.cz',
-    worksFor: { '@type': 'Organization', name: 'Powertica Commodities AG' },
-    knowsLanguage: ['Czech', 'English', 'Italian'],
-    sameAs: ['https://github.com/Dominik-97', 'https://www.linkedin.com/in/dominik-bálint/'],
+    inLanguage: language,
+    dateModified: profileUpdated,
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${origin}/#person`,
+      name: header.name,
+      jobTitle: current.position,
+      url: `${origin}/`,
+      image: `${origin}/portrait-384.webp`,
+      email: 'mailto:dominikbalint@email.cz',
+      worksFor: { '@type': 'Organization', name: current.company },
+      knowsAbout: skills.categories.map(category => category.title),
+      knowsLanguage: Object.values(languages.names),
+      sameAs: ['https://github.com/Dominik-97', 'https://www.linkedin.com/in/dominik-bálint/'],
+    },
   }
 
   return renderToStaticMarkup(
@@ -35,18 +49,23 @@ function renderMetadata(language: Language) {
       <link rel="alternate" hrefLang="en" href={`${origin}/`} />
       <link rel="alternate" hrefLang="cs" href={`${origin}/cs/`} />
       <link rel="alternate" hrefLang="x-default" href={`${origin}/`} />
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link rel="preload" href={latin} as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href={latinExt} as="font" type="font/woff2" crossOrigin="anonymous" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="profile" />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={image} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={`${header.name} — ${header.title}`} />
+      <meta property="og:locale:alternate" content={language === 'cs' ? 'en_GB' : 'cs_CZ'} />
       <meta property="og:locale" content={language === 'cs' ? 'cs_CZ' : 'en_GB'} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
+      <meta name="twitter:image:alt" content={`${header.name} — ${header.title}`} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: JSON.stringify(profile).replace(/</g, '\\u003c'),
       }} />

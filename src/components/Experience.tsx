@@ -41,8 +41,8 @@ const Experience: React.FC = () => {
               </div>
               
               <div className="job-location flex items-center gap-3">
-                <span className="text-white/50 dark:text-slate-500 text-sm hidden sm:block">{exp.type}</span>
-                {exp.location && <span className="text-white/40 dark:text-slate-400 text-sm hidden lg:block">| {exp.location}</span>}
+                <span className="text-white/70 dark:text-slate-600 text-sm hidden sm:block">{exp.type}</span>
+                {exp.location && <span className="text-white/70 dark:text-slate-600 text-sm hidden lg:block">| {exp.location}</span>}
                 
                 <svg
                   className="w-5 h-5 text-hermes-400 dark:text-hermes-600 transition-transform duration-300 group-open:rotate-180"

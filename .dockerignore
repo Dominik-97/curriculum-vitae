@@ -3,6 +3,7 @@ node_modules/
 
 # Build outputs (will be regenerated)
 dist/
+lighthouse-reports/
 build/
 
 # Git

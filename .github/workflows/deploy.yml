@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/deploy.yml'
+      - '.github/workflows/quality.yml'
+      - 'scripts/**'
       - 'Dockerfile'
       - 'docker-compose.hostinger.yml'
       - 'nginx.conf'

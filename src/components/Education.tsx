@@ -42,7 +42,7 @@ const Education: React.FC = () => {
                   <span className="text-sm">{edu.degree}{edu.field ? ` ${language === 'cs' ? 'v' : 'in'} ${edu.field}` : ''}</span>
                 </div>
               )}
-              <p className="text-white/50 dark:text-slate-400 text-xs">{edu.period}</p>
+              <p className="text-white/70 dark:text-slate-600 text-xs">{edu.period}</p>
             </div>
           </div>
         ))}

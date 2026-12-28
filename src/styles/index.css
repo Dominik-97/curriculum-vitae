@@ -1,6 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
 @import './print.css' print;
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
 
 /* Keep screen utilities, including responsive variants, off the printed page. */
 @media screen {
@@ -234,6 +247,18 @@
 }
 ::view-transition-old(root) {
   z-index: 0;
+}
+
+/* Avoid compositing every off-screen card and skill on small screens. */
+@media screen and (max-width: 1023px) {
+  main .animate-fade-in,
+  main .animate-fade-in-up {
+    animation: none;
+  }
+
+  main .backdrop-blur-sm {
+    backdrop-filter: none;
+  }
 }
 
 /* Respect users who prefer reduced motion. */

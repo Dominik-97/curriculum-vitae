@@ -3,20 +3,17 @@ import { defineConfig } from 'vitest/config'
 import { createServer, type Plugin, type ViteDevServer } from 'vite'
 import path from 'node:path'
 
-const define = { __BUILD_DATE__: JSON.stringify(new Date().toISOString()) }
-
 function staticCV(mode: string): Plugin {
   let renderer: Promise<ViteDevServer> | undefined
   return {
     name: 'static-cv',
     transformIndexHtml: {
-      // Render before Vite processes the HTML so it also fingerprints the portrait.
+      // Render before Vite processes the HTML so it fingerprints the font preloads.
       order: 'pre',
       async handler(html, { path, server }) {
         const vite = server ?? await (renderer ??= createServer({
           configFile: false,
           mode,
-          define,
           appType: 'custom',
           server: { middlewareMode: true, ws: false, watch: null },
           optimizeDeps: { noDiscovery: true },
@@ -39,8 +36,31 @@ function staticCV(mode: string): Plugin {
   }
 }
 
+// Inline the small, minified first-party bundles after Vite fingerprints
+// font URLs. Leave independent scripts such as analytics untouched.
+function inlinePageAssets(): Plugin {
+  return {
+    name: 'inline-cv-assets',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { bundle }) {
+        const styled = html.replace(/<link rel="stylesheet"[^>]*href="\/([^"]+)"[^>]*>/g, (link, file) => {
+          const css = bundle?.[file]
+          return css?.type === 'asset' ? `<style>${css.source}</style>` : link
+        })
+        return styled.replace(/<script type="module"[^>]*src="\/([^"]+)"[^>]*><\/script>/g, (tag, file) => {
+          const js = bundle?.[file]
+          if (js?.type !== 'chunk' || js.imports.length || js.dynamicImports.length) return tag
+          return `<script type="module">${js.code.replace(/<\/script/gi, '<\\/script')}</script>`
+        })
+      },
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => ({
-  plugins: [staticCV(mode)],
+  plugins: [staticCV(mode), inlinePageAssets()],
   // React only runs on the server. The browser entry has no dependencies to prebundle.
   esbuild: { jsx: 'automatic' },
   optimizeDeps: { noDiscovery: true },
@@ -59,7 +79,6 @@ export default defineConfig(({ mode }) => ({
     },
   },
   base: '/',
-  define,
   test: {
     environment: 'jsdom',
     globals: false,

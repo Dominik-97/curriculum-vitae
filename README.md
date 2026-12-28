@@ -58,7 +58,7 @@ curriculum-vitae/
 
 ## Static HTML
 
-Run `npm ci`, then `npm run build`. Vite renders the React components with
+Use Node.js 24 as in CI and Docker. Run `npm ci`, then `npm run build`. Vite renders the React components with
 `renderToStaticMarkup` and writes both language versions to `dist/`.
 
 | URL | Generated file | Language |
@@ -159,11 +159,30 @@ Provide your instance details in **two** places:
 
 ## Social preview image
 
-`public/og-image.png` is used for link previews (Open Graph / Twitter) and the
-`Person` JSON-LD in `src/render.tsx`. It currently reuses the profile photo as a
-placeholder — replace it with a purpose-built **1200×630** image for the best
-result. Also update the `origin` constant in `src/render.tsx` if the
-site moves domains.
+Run `npm run images` after replacing `src/assets/Me.png` or changing the English
+header. Commit the regenerated WebP portraits and the 1200×630 social preview
+in `public/`. The profile schema uses the portrait, while Open Graph and Twitter
+use the larger sharing card.
+
+Update `profileUpdated` in `src/profile.ts` when revising the CV. The footer and
+structured data use this date so a deployment alone never changes it.
+
+## Technical SEO and Lighthouse
+
+See [the audit and deployment checklist](docs/technical-seo.md) for results,
+crawler settings and verification steps. With Chrome installed, run the following
+after `npm ci`. Lighthouse needs Node.js 22.19 or newer.
+
+```sh
+npm run build
+npm run check:site
+npm run lighthouse
+```
+
+The last command serves `dist/` locally and writes English and Czech mobile
+reports to `lighthouse-reports/` in HTML and JSON. CI retains them for 14 days.
+Scores below 90 produce a warning. Failed audits that prevent a report from
+being generated and failed HTML checks stop the job.
 
 ## Quality & CI
 

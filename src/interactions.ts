@@ -87,7 +87,8 @@ export function setupClipboard() {
 export function setupNavigation() {
   const top = document.getElementById('back-to-top')!
   const onScroll = () => { top.hidden = window.scrollY <= 500 }
-  onScroll()
+  // The link starts hidden. Wait for a scroll (including browser restoration)
+  // to avoid forcing layout while the theme and controls are being set up.
   window.addEventListener('scroll', onScroll, { passive: true })
 
   if (!window.IntersectionObserver) return

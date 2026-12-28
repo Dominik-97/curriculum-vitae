@@ -7,7 +7,7 @@ const About: React.FC = () => {
   const description = translations.about.description
 
   return (
-    <section className="animate-fade-in-up">
+    <section>
       <h2 className="text-xl font-medium text-white/80 dark:text-slate-700 mb-4">{t('about.title')}</h2>
       
       <div className="space-y-6 text-white/70 dark:text-slate-600 leading-relaxed">

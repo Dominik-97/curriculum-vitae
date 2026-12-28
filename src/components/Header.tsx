@@ -1,5 +1,4 @@
 import React from 'react'
-import meImage from '../assets/Me.png'
 import { useLanguage } from '../i18n/LanguageContext.ts'
 
 const EMAIL = 'dominikbalint@email.cz'
@@ -96,9 +95,13 @@ const Header: React.FC = () => {
           <div className="absolute inset-0 bg-hermes-500/20 rounded-full blur-2xl animate-pulse-soft dark:bg-hermes-500/10"></div>
           
           <div className="relative w-full h-full bg-gradient-to-br from-hermes-600/20 to-hermes-400/10 dark:from-hermes-200/20 dark:to-hermes-100/10 rounded-full border border-hermes-500/30 dark:border-hermes-300/30 backdrop-blur-xl flex items-center justify-center overflow-hidden">
-            <img 
-              src={meImage} 
-              alt="Dominik Balint" 
+            <img
+              src="/portrait-384.webp"
+              srcSet="/portrait-112.webp 112w, /portrait-224.webp 224w, /portrait-384.webp 384w"
+              sizes="(min-width: 1024px) 192px, (min-width: 640px) 160px, 112px"
+              width={384}
+              height={384}
+              alt={t('header.name')}
               className="w-full h-full object-cover rounded-full"
             />
           </div>

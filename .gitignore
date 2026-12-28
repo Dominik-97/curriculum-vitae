@@ -619,6 +619,7 @@ vite.config.ts.timestamp-*
 
 # Testing
 coverage/
+lighthouse-reports/
 
 # Environment
 .env

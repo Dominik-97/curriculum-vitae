@@ -30,9 +30,9 @@ const CVPage: React.FC = () => {
       <SectionNav />
 
       <div className="relative">
-        <div className="absolute inset-0 bg-hermes-gradient rounded-3xl opacity-10 blur-3xl"></div>
+        <div className="hidden lg:block absolute inset-0 bg-hermes-gradient rounded-3xl opacity-10 blur-3xl"></div>
         
-        <div className="relative bg-midnight-600/80 dark:bg-white/80 backdrop-blur-xl rounded-3xl border border-white/10 dark:border-gray-200 shadow-hermes-lg overflow-hidden">
+        <div className="relative bg-midnight-600/80 dark:bg-white/80 lg:backdrop-blur-xl rounded-3xl border border-white/10 dark:border-gray-200 shadow-hermes-lg overflow-hidden">
           
           <Header />
 
