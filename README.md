@@ -29,6 +29,9 @@ The web application is built using modern technologies and deployed automaticall
 curriculum-vitae/
 ├── src/                  # React source code
 │   ├── App.tsx           # Main application component
+│   ├── render.tsx        # Static HTML and localized metadata
+│   ├── main.ts           # Browser entry point
+│   ├── interactions.ts   # Theme, print, clipboard and navigation
 │   ├── components/       # React components
 │   ├── pages/            # Page-level components (CVPage)
 │   ├── i18n/             # Localization + CV content
@@ -52,6 +55,34 @@ curriculum-vitae/
 ├── vite.config.ts        # Vite configuration
 └── Makefile              # Convenience commands
 ```
+
+## Static HTML
+
+Run `npm ci`, then `npm run build`. Vite renders the React components with
+`renderToStaticMarkup` and writes both language versions to `dist/`.
+
+| URL | Generated file | Language |
+| --- | --- | --- |
+| `/` | `dist/index.html` | English |
+| `/cs/` | `dist/cs/index.html` | Czech |
+
+The URL determines the language. Each page links to the other version and has
+its own canonical URL. The HTML includes all job descriptions, even when their
+native `<details>` sections are closed. Reading, switching languages and expanding
+jobs work without JavaScript. A small browser script handles theme preferences,
+printing, copying the email address and highlighting the current section.
+
+Use `npm run preview` to serve the production build. With the default port, you
+can check the HTML directly from another terminal.
+
+```sh
+curl -fsS http://localhost:4173/ | grep -o 'Work Experience'
+curl -fsS http://localhost:4173/cs/ | grep -o 'Pracovní zkušenosti'
+```
+
+Serve the entire `dist/` directory at the site root with directory indexes
+enabled. The production server only needs to serve files. During development,
+`npm run dev` uses the same renderer when you request either page.
 
 ## Available Scripts
 
@@ -110,14 +141,14 @@ Provide your instance details in **two** places:
 ## Social preview image
 
 `public/og-image.png` is used for link previews (Open Graph / Twitter) and the
-`Person` JSON-LD in `index.html`. It currently reuses the profile photo as a
+`Person` JSON-LD in `src/render.tsx`. It currently reuses the profile photo as a
 placeholder — replace it with a purpose-built **1200×630** image for the best
-result. Also update the `https://cv.dominik-97.cloud` URLs in `index.html` if the
+result. Also update the `origin` constant in `src/render.tsx` if the
 site moves domains.
 
 ## Quality & CI
 
-- `npm run lint` — ESLint · `npm run typecheck` — `tsc` · `npm run test` — Vitest + Testing Library (incl. automated `axe` accessibility checks)
+- `npm run lint` — ESLint · `npm run build` — TypeScript checks and static generation · `npm run test` — Vitest + Testing Library (incl. automated `axe` accessibility checks)
 - These run on every PR/branch (`.github/workflows/ci.yml`) and gate the deploy
   (`.github/workflows/deploy.yml`). LaTeX sources are linted with `chktex`.
 

@@ -1,54 +1,10 @@
 import React from 'react'
-import { flushSync } from 'react-dom'
 
-interface PrintButtonProps {
-  onBeforePrint?: () => void
-  onAfterPrint?: () => void
-}
-
-const PrintButton: React.FC<PrintButtonProps> = ({ onBeforePrint, onAfterPrint }) => {
-  const handlePrint = () => {
-    if (onBeforePrint) {
-      // Use flushSync to ensure state update is applied to DOM immediately
-      flushSync(() => {
-        onBeforePrint()
-      })
-      window.print()
-    } else {
-      window.print()
-    }
-  }
-
-  React.useEffect(() => {
-    const handleAfterPrint = () => {
-      if (onAfterPrint) {
-        onAfterPrint()
-      }
-    }
-    
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
-        if (onBeforePrint) {
-          e.preventDefault()
-          flushSync(() => {
-            onBeforePrint()
-          })
-          window.print()
-        }
-      }
-    }
-    
-    window.addEventListener('keydown', handleKeyDown)
-    window.addEventListener('afterprint', handleAfterPrint)
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      window.removeEventListener('afterprint', handleAfterPrint)
-    }
-  }, [onBeforePrint, onAfterPrint])
-
+const PrintButton: React.FC = () => {
   return (
     <button
-      onClick={handlePrint}
+      id="print-cv"
+      hidden
       className="no-print fixed bottom-6 right-24 z-50 w-12 h-12 bg-white/10 dark:bg-slate-200/80 backdrop-blur-xl rounded-xl border border-white/20 dark:border-slate-300 flex items-center justify-center hover:bg-white/20 dark:hover:bg-slate-300 transition-all duration-500 shadow-hermes group"
       aria-label="Print CV"
     >

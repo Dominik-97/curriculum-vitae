@@ -1,9 +1,8 @@
-import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import React, { createContext, useContext, ReactNode } from 'react';
 import { Language, Translations, translations } from './index';
 
 interface LanguageContextType {
   language: Language;
-  setLanguage: (lang: Language) => void;
   t: (key: string, defaultValue?: string) => string;
   translations: Translations;
 }
@@ -35,54 +34,14 @@ function getTranslationValue(translations: Translations, key: string): string | 
 
 interface LanguageProviderProps {
   children: ReactNode;
-  defaultLanguage?: Language;
+  language: Language;
 }
 
-export function LanguageProvider({
-  children,
-  defaultLanguage,
-}: LanguageProviderProps) {
-  const [language, setLanguageState] = useState<Language>(() => {
-    const savedLanguage = localStorage.getItem('language') as Language | null;
-    if (savedLanguage === 'en' || savedLanguage === 'cs') {
-      return savedLanguage;
-    }
-    // An explicit prop wins over auto-detection (used in tests / embeds).
-    if (defaultLanguage) {
-      return defaultLanguage;
-    }
-    // Otherwise detect from the browser: Czech (and Slovak) visitors get Czech.
-    const nav = (navigator.language || '').toLowerCase();
-    if (nav.startsWith('cs') || nav.startsWith('sk')) {
-      return 'cs';
-    }
-    return 'en';
-  });
-
-  useEffect(() => {
-    localStorage.setItem('language', language);
-    document.documentElement.lang = language;
-  }, [language]);
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-  };
-
-  const t = (key: string, defaultValue: string = key): string => {
-    const currentTranslations = translations[language];
-    const value = getTranslationValue(currentTranslations, key);
-    return value || defaultValue;
-  };
-
-  const getTranslations = (): Translations => {
-    return translations[language];
-  };
-
+export function LanguageProvider({ children, language }: LanguageProviderProps) {
   const value: LanguageContextType = {
     language,
-    setLanguage,
-    t,
-    translations: getTranslations(),
+    translations: translations[language],
+    t: (key, fallback = key) => getTranslationValue(translations[language], key) || fallback,
   };
 
   return React.createElement(

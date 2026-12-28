@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { screen, fireEvent, waitFor } from '@testing-library/react'
 import { renderWithLanguage } from '../test/utils'
 import en from '../i18n/locales/en.json'
+import { setupClipboard } from '../interactions'
 import Header from './Header'
 
 function renderHeader() {
@@ -15,10 +16,10 @@ describe('<Header />', () => {
     expect(screen.getByText('Helping Businesses Succeed')).toBeTruthy()
   })
 
-  it('switches to Czech when the CS toggle is clicked', () => {
+  it('links directly to both language versions', () => {
     renderHeader()
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to Czech' }))
-    expect(screen.getByText('Pomáhám firmám uspět')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Čeština' }).getAttribute('href')).toBe('/cs/')
+    expect(screen.getByRole('link', { name: 'English' }).getAttribute('href')).toBe('/')
   })
 
   it('exposes accessible email and GitHub links even when labels are icon-only', () => {
@@ -35,9 +36,10 @@ describe('<Header />', () => {
     })
 
     renderHeader()
+    setupClipboard()
     fireEvent.click(screen.getByRole('button', { name: en.header.copyEmail }))
 
     await waitFor(() => expect(writeText).toHaveBeenCalledWith('dominikbalint@email.cz'))
-    expect(await screen.findByText(en.header.emailCopied)).toBeTruthy()
+    expect(screen.getByRole('status').textContent).toBe(en.header.emailCopied)
   })
 })

@@ -12,6 +12,7 @@ on:
       - 'src/**'
       - 'public/**'
       - 'index.html'
+      - 'cs/index.html'
       - 'vite.config.ts'
       - 'tsconfig.json'
       - 'tsconfig.node.json'

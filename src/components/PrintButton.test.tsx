@@ -1,39 +1,25 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { describe, it, expect, vi } from 'vitest'
+import { fireEvent, screen } from '@testing-library/react'
+import { renderWithLanguage } from '../test/utils'
+import { setupPrint } from '../interactions'
 import PrintButton from './PrintButton'
+import Experience from './Experience'
 
 describe('<PrintButton />', () => {
-  beforeEach(() => {
-    // jsdom's window.print is a no-op stub; replace it with a spy.
-    window.print = vi.fn()
-  })
-
-  it('runs onBeforePrint then window.print when clicked', () => {
-    const onBeforePrint = vi.fn()
-    render(<PrintButton onBeforePrint={onBeforePrint} />)
+  it('prints all jobs and restores the selected job after printing', () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {})
+    const { container } = renderWithLanguage(<><PrintButton /><Experience /></>)
+    const jobs = [...container.querySelectorAll('details')]
+    jobs[1].open = true
+    setupPrint()
 
     fireEvent.click(screen.getByRole('button', { name: 'Print CV' }))
-
-    expect(onBeforePrint).toHaveBeenCalledTimes(1)
-    expect(window.print).toHaveBeenCalledTimes(1)
-  })
-
-  it('prints on Ctrl/Cmd+P', () => {
-    const onBeforePrint = vi.fn()
-    render(<PrintButton onBeforePrint={onBeforePrint} />)
-
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', ctrlKey: true }))
-
-    expect(onBeforePrint).toHaveBeenCalledTimes(1)
-    expect(window.print).toHaveBeenCalledTimes(1)
-  })
-
-  it('calls onAfterPrint when the browser finishes printing', () => {
-    const onAfterPrint = vi.fn()
-    render(<PrintButton onAfterPrint={onAfterPrint} />)
-
+    expect(print).toHaveBeenCalledOnce()
+    window.dispatchEvent(new Event('beforeprint'))
+    expect(jobs.every(job => job.open && !job.hasAttribute('name'))).toBe(true)
     window.dispatchEvent(new Event('afterprint'))
-
-    expect(onAfterPrint).toHaveBeenCalledTimes(1)
+    expect(jobs.every(job => job.getAttribute('name') === 'experience')).toBe(true)
+    expect(jobs.filter(job => job.open)).toEqual([jobs[1]])
+    print.mockRestore()
   })
 })

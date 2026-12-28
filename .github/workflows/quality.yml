@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   frontend:
-    name: Frontend (lint, types, tests)
+    name: Frontend (lint, build, tests)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -28,8 +28,8 @@ jobs:
       - name: Lint (ESLint)
         run: npm run lint
 
-      - name: Static type check (tsc)
-        run: npm run typecheck
+      - name: Type check and build both static pages
+        run: npm run build
 
       - name: Unit tests (Vitest)
         run: npm run test

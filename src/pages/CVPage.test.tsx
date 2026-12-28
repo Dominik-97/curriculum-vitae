@@ -6,7 +6,7 @@ import CVPage from './CVPage'
 
 describe('<CVPage />', () => {
   it('composes the header, all sections and the floating controls', () => {
-    renderWithLanguage(<CVPage />)
+    const { container } = renderWithLanguage(<CVPage />)
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Dominik')
 
@@ -22,7 +22,7 @@ describe('<CVPage />', () => {
       expect(screen.getByRole('heading', { name: title })).toBeTruthy()
     }
 
-    expect(screen.getByRole('button', { name: 'Toggle theme' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Print CV' })).toBeTruthy()
+    expect(container.querySelector('#theme-toggle')?.hasAttribute('hidden')).toBe(true)
+    expect(container.querySelector('#print-cv')?.hasAttribute('hidden')).toBe(true)
   })
 })

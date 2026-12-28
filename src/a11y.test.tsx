@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { fireEvent, screen } from '@testing-library/react'
+import { fireEvent } from '@testing-library/react'
 import { axe } from 'vitest-axe'
 import { renderWithLanguage } from './test/utils'
 import Header from './components/Header'
@@ -30,7 +30,7 @@ describe('accessibility (axe)', () => {
     const { container } = renderWithLanguage(<Experience />)
     expect(list(await axe(container, axeOptions))).toEqual([])
 
-    fireEvent.click(screen.getAllByRole('button')[0])
+    fireEvent.click(container.querySelector('summary')!)
     expect(list(await axe(container, axeOptions))).toEqual([])
   })
 

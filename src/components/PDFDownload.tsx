@@ -1,18 +1,16 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useLanguage } from '../i18n/LanguageContext.ts'
 
 const PDFDownload: React.FC = () => {
   const { t } = useLanguage()
-  const [showTooltip, setShowTooltip] = useState(false)
 
   return (
-    <div className="mt-10 pt-6 border-t border-white/10 dark:border-slate-200 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
+    <div className="no-print mt-10 pt-6 border-t border-white/10 dark:border-slate-200 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
       <div className="flex items-center gap-2 mb-4">
         <h3 className="text-lg font-medium text-white dark:text-slate-800">{t('pdfDownload.title')}</h3>
-        <div className="relative inline-block">
+        <div className="relative inline-block group">
           <button
-            onMouseEnter={() => setShowTooltip(true)}
-            onMouseLeave={() => setShowTooltip(false)}
+            type="button"
             className="text-white/60 dark:text-slate-500 hover:text-hermes-400 dark:hover:text-hermes-600 transition-colors"
             aria-label={t('pdfDownload.infoText')}
           >
@@ -20,15 +18,12 @@ const PDFDownload: React.FC = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </button>
-          {showTooltip && (
-            <div
-              onMouseEnter={() => setShowTooltip(true)}
-              onMouseLeave={() => setShowTooltip(false)}
-              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-midnight-600 dark:bg-white rounded-lg shadow-lg text-xs text-white/80 dark:text-slate-700 z-50"
-            >
-              {t('pdfDownload.infoText')}
-            </div>
-          )}
+          <div
+            role="tooltip"
+            className="hidden group-hover:block group-focus-within:block absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-midnight-600 dark:bg-white rounded-lg shadow-lg text-xs text-white/80 dark:text-slate-700 z-50"
+          >
+            {t('pdfDownload.infoText')}
+          </div>
         </div>
       </div>
       <div className="flex flex-wrap gap-3 sm:gap-4">

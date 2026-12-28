@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { useLanguage } from '../i18n/LanguageContext.ts'
 import Header from '../components/Header'
 import About from '../components/About'
@@ -16,16 +16,7 @@ import SectionNav from '../components/SectionNav'
 
 const CVPage: React.FC = () => {
   const { t } = useLanguage()
-  const [isPrinting, setIsPrinting] = useState<boolean>(false)
-  
-  const handleBeforePrint = () => {
-    setIsPrinting(true)
-  }
-  
-  const handleAfterPrint = () => {
-    setIsPrinting(false)
-  }
-  
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <a
@@ -35,7 +26,7 @@ const CVPage: React.FC = () => {
         {t('a11y.skipToContent')}
       </a>
       <ThemeToggle />
-      <PrintButton onBeforePrint={handleBeforePrint} onAfterPrint={handleAfterPrint} />
+      <PrintButton />
       <SectionNav />
 
       <div className="relative">
@@ -59,7 +50,7 @@ const CVPage: React.FC = () => {
                 <span className="w-2 h-2 rounded-full bg-hermes-500"></span>
                 {t('experience.title')}
               </h2>
-              <Experience forceExpandAll={isPrinting} />
+              <Experience />
             </section>
             
             {/* Education Section */}

@@ -1,8 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import './print.css' print;
+
+/* Keep screen utilities, including responsive variants, off the printed page. */
+@media screen {
+  @tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+  @tailwind variants;
+}
+
+[hidden] {
+  display: none !important;
+}
 
 :root {
   --hermes-primary-start: #8B5CF6;
@@ -200,61 +210,6 @@
   .animation-delay-500 { animation-delay: 500ms; }
 }
 
-@media print {
-  .no-print {
-    display: none !important;
-  }
-  
-  body {
-    background: white;
-    color: black;
-  }
-  
-  .bg-midnight-500,
-  .bg-midnight-600 {
-    background: white !important;
-  }
-  
-  .text-white {
-    color: black !important;
-  }
-  
-  .text-white\/70,
-  .text-white\/80,
-  .text-white\/60,
-  .text-white\/50 {
-    color: #475569 !important;
-  }
-  
-  .hermes-gradient-text {
-    background: linear-gradient(135deg, #8B5CF6, #3B82F6) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    background-clip: text !important;
-  }
-  
-  .print-tagline {
-    color: #475569 !important;
-    font-weight: 500 !important;
-    -webkit-text-fill-color: #475569 !important;
-  }
-  
-  .backdrop-blur-sm,
-  .backdrop-blur-xl {
-    backdrop-filter: none !important;
-  }
-  
-  .bg-white\/10,
-  .bg-white\/5 {
-    background: #F8FAFC !important;
-  }
-  
-  .border-white\/10,
-  .border-white\/20 {
-    border-color: #E2E8F0 !important;
-  }
-}
-
 /* Keyboard-only focus ring (mouse clicks don't trigger :focus-visible). */
 @layer base {
   :focus-visible {
@@ -267,7 +222,7 @@
 /*
  * Dark/light theme change: a circular "reveal" of the incoming theme that
  * grows from the bottom-right corner, powered by the View Transitions API.
- * Browsers without the API fall back to an instant swap (see ThemeToggle).
+ * Browsers without the API fall back to an instant swap (see interactions.ts).
  */
 ::view-transition-old(root),
 ::view-transition-new(root) {

@@ -1,28 +1,13 @@
-import React, { useState } from 'react'
-import { useLanguage } from '../i18n/LanguageContext.ts'
+import React from 'react'
 import meImage from '../assets/Me.png'
+import { useLanguage } from '../i18n/LanguageContext.ts'
 
 const EMAIL = 'dominikbalint@email.cz'
 
 const Header: React.FC = () => {
-  const { t, language, setLanguage } = useLanguage()
-  const [copied, setCopied] = useState(false)
-
-  const handleLanguageChange = (lang: 'en' | 'cs') => {
-    setLanguage(lang)
-  }
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard?.writeText(EMAIL)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      /* clipboard unavailable — the mailto link still works */
-    }
-  }
+  const { t, language } = useLanguage()
   return (
-    <div className="relative p-8 sm:p-12 lg:p-16 overflow-hidden flex flex-col-reverse sm:block">
+    <header className="relative p-8 sm:p-12 lg:p-16 overflow-hidden flex flex-col-reverse sm:block">
       <div className="absolute inset-0 bg-gradient-to-br from-hermes-600/20 via-hermes-500/10 to-transparent dark:from-hermes-100/20 dark:via-hermes-50/10 dark:to-transparent"></div>
 
       <div className="absolute inset-0 opacity-20 dark:opacity-10">
@@ -40,41 +25,39 @@ const Header: React.FC = () => {
             {t('header.title')}
           </p>
           
-          <p className="text-lg sm:text-xl text-white/70 dark:text-slate-600 mb-8">
+          <p className="no-print text-lg sm:text-xl text-white/70 dark:text-slate-600 mb-8">
             {t('header.subtitle')}
-            <span className="hermes-gradient-text dark:text-hermes-600 dark:font-medium print-tagline">{t('header.tagline')}</span>
+            <span className="hermes-gradient-text dark:text-hermes-600 dark:font-medium">{t('header.tagline')}</span>
           </p>
           
-          <div className="flex flex-wrap gap-3 sm:gap-4">
+          <div className="contacts flex flex-wrap gap-3 sm:gap-4">
             <a
-              href="mailto:dominikbalint@email.cz"
-              aria-label="Email dominikbalint@email.cz"
+              href={`mailto:${EMAIL}`}
+              aria-label={`Email ${EMAIL}`}
               className="px-4 py-2 bg-white/10 dark:bg-slate-200/80 hover:bg-white/20 dark:hover:bg-slate-300 backdrop-blur-sm rounded-lg text-white/90 dark:text-slate-700 hover:text-white dark:hover:text-slate-800 transition-all duration-300 border border-white/20 dark:border-slate-300 text-sm font-medium flex items-center gap-2"
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                 <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
               </svg>
-              <span className="hidden sm:inline">dominikbalint@email.cz</span>
+              <span className="hidden sm:inline">{EMAIL}</span>
             </a>
             <button
               type="button"
-              onClick={handleCopyEmail}
+              data-copy-email={EMAIL}
+              hidden
               aria-label={t('header.copyEmail')}
               className="px-3 py-2 bg-white/10 dark:bg-slate-200/80 hover:bg-white/20 dark:hover:bg-slate-300 backdrop-blur-sm rounded-lg text-white/90 dark:text-slate-700 hover:text-white dark:hover:text-slate-800 transition-all duration-300 border border-white/20 dark:border-slate-300 text-sm font-medium flex items-center gap-2"
             >
-              {copied ? (
-                <>
-                  <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>{t('header.emailCopied')}</span>
-                </>
-              ) : (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              <span data-confirmation hidden className="flex items-center gap-2" role="status">
+                <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
-              )}
+                <span>{t('header.emailCopied')}</span>
+              </span>
+              <svg data-copy-icon className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
             </button>
             <a
               href="https://github.com/Dominik-97"
@@ -88,37 +71,27 @@ const Header: React.FC = () => {
               </svg>
               <span className="hidden sm:inline">GitHub</span>
             </a>
-            <button
-              onClick={() => handleLanguageChange('cs')}
-              onMouseDown={(e) => e.preventDefault()}
-              className={`px-4 py-2 rounded-lg text-sm font-medium appearance-none outline-none ring-0 shadow-none focus:outline-none focus:ring-0 focus:shadow-none ${
-                language === 'cs'
+            {(['cs', 'en'] as const).map((lang) => (
+              <a
+                key={lang}
+                href={lang === 'cs' ? '/cs/' : '/'}
+                hrefLang={lang}
+                lang={lang}
+                aria-current={language === lang ? 'page' : undefined}
+                className={`px-4 py-2 rounded-lg text-sm font-medium ${language === lang
                   ? 'bg-hermes-500/30 dark:bg-hermes-300 text-hermes-300 dark:text-hermes-800 border border-hermes-500/30 dark:border-hermes-300'
                   : 'bg-hermes-500/20 dark:bg-hermes-200/80 hover:bg-hermes-500/30 dark:hover:bg-hermes-300/80 text-hermes-400 dark:text-hermes-700 hover:text-hermes-300 dark:hover:text-hermes-800 transition-colors duration-300'
-              }`}
-              aria-label="Switch to Czech"
-            >
-              <span className="sm:hidden">CS</span>
-              <span className="hidden sm:inline">{t('buttons.czech')}</span>
-            </button>
-            <button
-              onClick={() => handleLanguageChange('en')}
-              onMouseDown={(e) => e.preventDefault()}
-              className={`px-4 py-2 rounded-lg text-sm font-medium appearance-none outline-none ring-0 shadow-none focus:outline-none focus:ring-0 focus:shadow-none ${
-                language === 'en'
-                  ? 'bg-hermes-500/30 dark:bg-hermes-300 text-hermes-300 dark:text-hermes-800 border border-hermes-500/30 dark:border-hermes-300'
-                  : 'bg-hermes-500/20 dark:bg-hermes-200/80 hover:bg-hermes-500/30 dark:hover:bg-hermes-300/80 text-hermes-400 dark:text-hermes-700 hover:text-hermes-300 dark:hover:text-hermes-800 transition-colors duration-300'
-              }`}
-              aria-label="Switch to English"
-            >
-              <span className="sm:hidden">EN</span>
-              <span className="hidden sm:inline">{t('buttons.english')}</span>
-            </button>
+                }`}
+              >
+                <span className="sm:hidden" aria-hidden="true">{lang.toUpperCase()}</span>
+                <span className="sr-only sm:not-sr-only">{t(lang === 'cs' ? 'buttons.czech' : 'buttons.english')}</span>
+              </a>
+            ))}
           </div>
         </div>
       </div>
       
-      <div className="relative z-10 mb-6 w-28 h-28 sm:mb-0 sm:absolute sm:right-12 sm:top-12 sm:w-40 sm:h-40 lg:w-48 lg:h-48">
+      <div className="portrait relative z-10 mb-6 w-28 h-28 sm:mb-0 sm:absolute sm:right-12 sm:top-12 sm:w-40 sm:h-40 lg:w-48 lg:h-48">
         <div className="relative w-full h-full">
           <div className="absolute inset-0 bg-hermes-500/20 rounded-full blur-2xl animate-pulse-soft dark:bg-hermes-500/10"></div>
           
@@ -133,7 +106,7 @@ const Header: React.FC = () => {
           <div className="absolute -top-2 -right-2 w-4 h-4 bg-green-400 rounded-full border-2 border-midnight-500 dark:border-white animate-pulse"></div>
         </div>
       </div>
-    </div>
+    </header>
   )
 }
 

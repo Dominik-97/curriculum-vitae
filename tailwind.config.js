@@ -4,7 +4,8 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
+  // The base palette is dark. The existing dark: utilities supply the light palette.
+  darkMode: ['class', '[data-theme="light"]'],
   theme: {
     extend: {
       fontFamily: {

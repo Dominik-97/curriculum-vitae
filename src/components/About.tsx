@@ -18,7 +18,7 @@ const About: React.FC = () => {
       
       <div className="mt-8">
         <h3 className="text-lg font-medium text-white dark:text-slate-800 mb-4">{t('about.specializedIn')}</h3>
-        <div className="flex flex-wrap gap-3">
+        <div className="inline-list flex flex-wrap gap-3">
           {specializations.map((skill, index) => (
             <span 
               key={index}

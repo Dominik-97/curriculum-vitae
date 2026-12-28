@@ -11,7 +11,7 @@ const InterestedIn: React.FC = () => {
         <span className="w-2 h-2 rounded-full bg-hermes-400"></span>
         {t('interestedIn.title')}
       </h2>
-      <div className="flex flex-wrap gap-2">
+      <div className="inline-list flex flex-wrap gap-2">
         {interests.map((interest, index) => (
           <span 
             key={index}

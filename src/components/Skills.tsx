@@ -66,7 +66,7 @@ const Skills: React.FC = () => {
               <h3 className="text-lg font-semibold text-white dark:text-slate-800">{category.title}</h3>
             </div>
             
-            <div className="flex flex-wrap gap-2">
+            <div className="inline-list flex flex-wrap gap-2">
               {category.items.map((skill, skillIndex) => (
                 <span 
                   key={skillIndex}

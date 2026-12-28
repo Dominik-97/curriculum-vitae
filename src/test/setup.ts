@@ -1,7 +1,11 @@
+/// <reference types="vitest/jsdom" />
 import { afterEach, vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
 
-// jsdom doesn't implement matchMedia; ThemeToggle reads it during init.
+// Recent Node versions can shadow jsdom's storage with an unavailable global.
+vi.stubGlobal('localStorage', jsdom.window.localStorage)
+
+// jsdom doesn't implement matchMedia.
 if (!window.matchMedia) {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
     matches: false,
@@ -36,6 +40,5 @@ if (!globalWithIO.IntersectionObserver) {
 afterEach(() => {
   cleanup()
   localStorage.clear()
-  document.documentElement.classList.remove('dark')
   document.documentElement.removeAttribute('data-theme')
 })

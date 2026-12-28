@@ -1,0 +1,291 @@
+@page {
+  size: A4;
+  margin: 13mm 15mm 16mm;
+
+  @bottom-left {
+    content: "Dominik Bálint  /  cv.dominik-97.cloud";
+    font: 9pt Arial, sans-serif;
+    color: #475569;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 9pt Arial, sans-serif;
+    color: #475569;
+  }
+}
+
+body {
+  margin: 0;
+  color: #243248;
+  background: white;
+  font: 10pt/1.3 Arial, sans-serif;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+.no-print, button, svg, [hreflang], footer p + p, footer a:first-child {
+  display: none;
+}
+
+#experience h2 {
+  margin: 11pt 0 6pt;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  padding-bottom: 8pt;
+  border-bottom: 1.5pt solid #5042a0;
+  margin-bottom: 8pt;
+}
+
+.portrait {
+  margin-left: auto;
+}
+
+.portrait img {
+  display: block;
+  width: 23mm;
+  height: 23mm;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+h1 {
+  font-size: 26pt;
+  letter-spacing: -0.8pt;
+  line-height: 1.1;
+  color: #152038;
+}
+
+h1 + p {
+  margin: 3pt 0 6pt;
+  font-size: 13pt;
+  color: #5042a0;
+}
+
+.contacts a {
+  font-size: 9.5pt;
+  color: inherit;
+  text-decoration: none;
+}
+
+.contacts a[href^="https"] {
+  margin-left: 12pt;
+}
+
+.contacts a[href^="https"] span {
+  display: none;
+}
+
+.contacts a[href^="https"]::after {
+  content: attr(href);
+}
+
+h2 {
+  margin: 16pt 0 9pt;
+  padding-bottom: 4pt;
+  color: #5042a0;
+  border-bottom: 1pt solid #aca5d2;
+  font-size: 10.5pt;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  break-after: avoid;
+}
+
+h3 {
+  color: #152038;
+  font-size: 11pt;
+  break-after: avoid;
+}
+
+#about h2 {
+  display: none;
+}
+
+#about p + p {
+  margin-top: 3pt;
+}
+
+#about h3 {
+  display: inline;
+  font-size: inherit;
+}
+
+#about h3::after {
+  content: "  /  ";
+  color: #5042a0;
+}
+
+#about h2 + div {
+  margin-bottom: 5pt;
+}
+
+#about .inline-list {
+  display: inline;
+}
+
+.inline-list span + span::before {
+  content: "  ·  ";
+  color: #5042a0;
+  font-weight: bold;
+}
+
+/* The print handler also opens all jobs in browsers without ::details-content. */
+details::details-content {
+  content-visibility: visible;
+}
+
+details, li, #education, #languages, .grid > * {
+  break-inside: avoid;
+}
+
+details + details {
+  margin-top: 15pt;
+}
+
+summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 8pt;
+  align-items: baseline;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.job-title {
+  display: contents;
+}
+
+.job-title > div {
+  grid-area: 1 / 1 / 3 / 2;
+}
+
+.job-title > span {
+  grid-area: 1 / 2;
+  text-align: right;
+  color: #5042a0;
+  font-weight: bold;
+  font-size: 9.5pt;
+  white-space: nowrap;
+}
+
+.job-title h3 {
+  font-size: 12pt;
+}
+
+.job-title p {
+  font-weight: bold;
+}
+
+.job-location {
+  text-align: right;
+  grid-area: 2 / 2;
+  align-self: end;
+  color: #475569;
+  font-size: 9pt;
+}
+
+.job-location span + span {
+  margin-left: 0.3em;
+}
+
+details .inline-list {
+  margin: 2pt 0 4pt;
+  font-size: 9pt;
+  color: #5042a0;
+}
+
+ul {
+  list-style: disc;
+  padding-left: 13pt;
+}
+
+li + li {
+  margin-top: 1pt;
+}
+
+li::marker {
+  color: #5042a0;
+}
+
+#education, #skills, #languages, main > .grid {
+  font-size: 10.5pt;
+  line-height: 1.4;
+}
+
+#education {
+  break-before: page;
+}
+
+#education h2 {
+  margin-top: 0;
+}
+
+#education .grid, #languages .grid, #skills .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13pt 16pt;
+}
+
+#education .grid > div {
+  display: flex;
+  flex-direction: column;
+}
+
+#education .grid > div > div:first-child {
+  display: contents;
+}
+
+#education .grid > div > div > span {
+  order: 1;
+  color: #475569;
+}
+
+#education p, #languages p {
+  color: #475569;
+}
+
+#skills .grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+#skills h3, #languages h3, #education h3 {
+  margin-bottom: 2pt;
+}
+
+footer > div {
+  margin-top: 16pt;
+  padding-top: 7pt;
+  border-top: 0.5pt solid #aca5d2;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9pt;
+  color: #475569;
+  break-inside: avoid;
+}
+
+footer a {
+  text-decoration: none;
+  color: inherit;
+}
+
+footer a::after {
+  content: attr(href);
+}
+
+/* Keep the longer roles together when a shorter sheet (e.g. US Letter) is selected. */
+@media (max-height: 285mm) {
+  body {
+    line-height: 1.23;
+  }
+
+  #education, #skills, #languages, main > .grid {
+    line-height: 1.32;
+  }
+}
